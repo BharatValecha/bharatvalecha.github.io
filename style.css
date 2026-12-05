@@ -1,3 +1,5 @@
+
+#contact-form button[type="submit"] { margin-top: 0.5rem; }
 :root{color-scheme:light;--paper:#f5f4ee;--ink:#162222;--green:#1c5750;--muted:#485854;--rule:#c9d0c6;--panel:#e9eee6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5.5rem}

@@ -65,7 +65,8 @@ iframe{border:0;width:100%;min-height:580px}
 
 #contact-form button[type="submit"] { margin-top: 0.5rem; }
 
-.languages{display:flex;gap:.25rem;margin-left:auto}
+.bar nav{margin-left:auto}
+.languages{display:flex;gap:.25rem}
 .languages a{border:1px solid var(--rule);border-radius:4px;padding:.2rem .46rem;font-size:.875rem;color:var(--green);text-decoration:none;white-space:nowrap}
 .languages a:hover{text-decoration:underline}
 .languages a[aria-current="page"]{background:var(--green);border-color:var(--green);color:white}

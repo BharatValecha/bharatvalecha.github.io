@@ -1,3 +1,13 @@
+const japanese = document.documentElement.lang === 'ja';
+
+function keepSectionOnLanguageSwitch() {
+  for (const link of document.querySelectorAll('.languages a')) {
+    link.hash = window.location.hash;
+  }
+}
+keepSectionOnLanguageSwitch();
+window.addEventListener('hashchange', keepSectionOnLanguageSwitch);
+
 const filters = document.querySelector('.filters');
 const projects = [...document.querySelectorAll('.project')];
 filters.hidden = false;
@@ -12,7 +22,7 @@ filters.addEventListener('click', (event) => {
     project.hidden = button.dataset.filter !== 'all' && project.dataset.category !== button.dataset.filter;
     if (!project.hidden) visible += 1;
   }
-  document.querySelector('#filter-status').textContent = `${visible} projects shown.`;
+  document.querySelector('#filter-status').textContent = japanese ? `${visible}件のプロジェクトを表示中です。` : `${visible} projects shown.`;
 });
 
 const contactForm = document.querySelector('#contact-form');
@@ -34,7 +44,7 @@ contactForm.addEventListener('submit', async (event) => {
   const fields = new URLSearchParams(new FormData(contactForm));
   fields.set('requestId', requestId);
   contactButton.disabled = true;
-  contactStatus.textContent = 'Sending…';
+  contactStatus.textContent = japanese ? '送信中…' : 'Sending…';
 
   try {
     const response = await fetch(submissionsUrl, {
@@ -48,9 +58,9 @@ contactForm.addEventListener('submit', async (event) => {
     }
     contactForm.reset();
     requestId = undefined;
-    contactStatus.textContent = 'Thanks. Your message was sent.';
+    contactStatus.textContent = japanese ? 'お問い合わせありがとうございます。メッセージを送信しました。' : 'Thanks. Your message was sent.';
   } catch {
-    contactStatus.textContent = 'Your message could not be confirmed. Please try again.';
+    contactStatus.textContent = japanese ? 'メッセージの送信を確認できませんでした。もう一度お試しください。' : 'Your message could not be confirmed. Please try again.';
   } finally {
     contactButton.disabled = false;
   }
